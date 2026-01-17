@@ -104,7 +104,9 @@ func (c *Connection) receive() {
 			if isNotification {
 				c.notificationWg.Add(1)
 			}
-			go func(m *anyMessage, isNotif bool) {
+
+			// RP: hm...what if we _don't_ use a goroutine...
+			func(m *anyMessage, isNotif bool) {
 				if isNotif {
 					defer c.notificationWg.Done()
 				}
